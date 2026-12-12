@@ -1,0 +1,4 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #fbf7f4; color: #33272a; }
+main { max-width: 480px; margin: 0 auto; padding: 32px 16px; }
+ul { list-style: none; padding: 0; }
+li { background: #fff; border: 1px solid #eaded8; border-radius: 12px; padding: 16px; margin-bottom: 8px; }
