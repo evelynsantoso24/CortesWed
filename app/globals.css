@@ -1,13 +1,84 @@
-body { margin: 0; font-family: system-ui, sans-serif; background: #fbf7f4; color: #33272a; }
-main { max-width: 480px; margin: 0 auto; padding: 32px 16px; }
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root { --ink: #43302f; --muted: #8d7773; --rose: #a4616b; --rose-dark: #874b55; --sage: #9aa68c; --line: #eadbd3; --card: #fffdfb; }
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink);
+  background: radial-gradient(circle at 0% 0%, #f6dfdb 0, transparent 340px), radial-gradient(circle at 100% 30%, #e6ebdd 0, transparent 320px), #fbf6f1;
+  background-attachment: fixed; }
+main { max-width: 480px; margin: 0 auto; padding: 40px 20px 16px; }
+
+h1, h2, li strong { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+h1 { font-size: 40px; line-height: 1.1; text-align: center; margin: 16px 0 8px; }
+h1::after { content: '❦'; display: block; color: var(--sage); font-size: 22px; margin-top: 8px; }
+h1 + p { text-align: center; color: var(--muted); margin: 0 0 28px; }
+h2 { font-size: 26px; margin: 36px 0 12px; }
+
 ul { list-style: none; padding: 0; }
-li a, li.card { display: block; background: #fff; border: 1px solid #eaded8; border-radius: 12px; padding: 16px; margin-bottom: 8px; color: inherit; text-decoration: none; }
-li a:hover { border-color: #b4697a; }
-small { display: block; color: #7d6b6f; margin-top: 4px; }
-form { display: flex; flex-direction: column; gap: 8px; }
-input, button { font: inherit; font-size: 16px; padding: 12px; border-radius: 10px; border: 1px solid #d9c9c3; }
-button { background: #8f4759; color: #fff; border: 0; cursor: pointer; }
-a { color: #8f4759; }
-footer { text-align: center; padding: 16px; }
-button.link { background: none; color: #8f4759; }
+li a, li.card { display: block; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 44px 18px 22px; margin-bottom: 12px; color: inherit; text-decoration: none; box-shadow: 0 6px 18px rgba(135, 75, 85, 0.07); }
+li a { transition: transform .15s, box-shadow .15s; }
+li a::after { content: '›'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 26px; color: var(--rose); }
+li a:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(135, 75, 85, 0.13); }
+li strong { display: block; font-size: 23px; }
+li.card { border-left: 4px solid var(--sage); }
+small { display: block; color: var(--muted); margin-top: 2px; font-size: 13px; }
+
+form { display: flex; flex-direction: column; gap: 10px; }
+label { font-size: 13px; color: var(--muted); }
+input, button { font: inherit; font-size: 16px; padding: 13px 20px; border-radius: 999px; }
+input { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+input:focus { outline: 2px solid var(--rose); border-color: transparent; }
+button { background: var(--rose); color: #fff; border: 0; font-weight: 500; cursor: pointer; }
+button:hover { background: var(--rose-dark); }
+
+a { color: var(--rose); }
+main > a { text-decoration: none; font-size: 14px; }
+footer { text-align: center; padding: 16px 16px 32px; }
+button.link { background: none; color: var(--muted); font-size: 14px; text-decoration: underline; }
 .error { color: #b3261e; }
+
+/* Tahap 2: vendor dan paket */
+h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 20px 0 8px; }
+select, textarea { font: inherit; font-size: 16px; width: 100%; padding: 13px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); }
+textarea { border-radius: 18px; resize: vertical; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+button.chip { padding: 7px 14px; font-size: 13px; background: var(--card); color: var(--rose); border: 1px solid var(--line); }
+button.chip.on { background: var(--rose); color: #fff; }
+.badge { display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 999px; font-size: 12px; background: #f3e6e1; color: var(--rose-dark); }
+.badge.shortlist { background: #f8edd2; color: #7a5b12; }
+.badge.dipilih { background: #e4ebd9; color: #4d5f35; }
+.badge.dicoret { background: #eee; color: #777; }
+li.dropped { opacity: .55; }
+li.card p { margin: 8px 0 0; font-size: 14px; white-space: pre-line; }
+
+/* Tahap 3 sampai 5 */
+.nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; padding: 10px 8px; background: rgba(251, 246, 241, .92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.nav a { padding: 7px 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: var(--muted); }
+.nav a.on { background: var(--rose); color: #fff; }
+main.wide { max-width: 860px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.scroll { overflow-x: auto; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid var(--line); min-width: 150px; }
+.compare th:first-child { min-width: 90px; color: var(--muted); font-weight: 500; }
+.pkg { margin-bottom: 8px; }
+.summary { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; margin: 16px 0; box-shadow: 0 6px 18px rgba(135, 75, 85, .07); }
+.summary.ok { border-left: 4px solid var(--sage); }
+.summary.over { border-left: 4px solid #b3261e; }
+.summary .big { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 600; }
+.summary table { margin-top: 12px; }
+.summary td { padding: 4px 0; }
+.summary td:last-child { text-align: right; }
+.summary tr.total td { border-top: 1px solid var(--line); font-weight: 600; padding-top: 8px; }
+.pick { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+form.inline { flex-direction: row; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+form.inline input { width: 90px; }
+.small { font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.thumb { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+.thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+li.file { display: flex; justify-content: space-between; align-items: center; gap: 8px; word-break: break-word; }
+label.upload { display: block; text-align: center; padding: 13px 20px; border-radius: 999px; background: var(--sage); color: #fff; cursor: pointer; margin: 8px 0; }
+li > .link { display: block; margin: 0 auto 12px; }
